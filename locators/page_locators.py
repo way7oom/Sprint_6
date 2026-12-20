@@ -2,14 +2,11 @@ from selenium.webdriver.common.by import By
 
 
 class PageLocators:
-    YA_SCOOTER_URL = "https://qa-scooter.praktikum-services.ru/" #Переход на сайт
-    YA_DZEN = "https://dzen.ru/?yredirect=true"
-
-
     #Кнопки 
     TOP_ORDER_BTN = (By.XPATH, "(//button[text()='Заказать'])[1]") #Кнопка "Заказать" вверху страницы
     ORDER_BOTTOM_BTN = (By.XPATH, "(//button[text()='Заказать'])[2]") #Кнопка "Заказать" внизу страницы 
     ORDER_CONFIRM_BTN = (By.XPATH, "//div[contains(@class, 'Order_Buttons')]//button[text()='Заказать']")
+    COOKIES_BTN = (By.XPATH, "//button[text()='да все привыкли']")
 
     #Логотипы
     LOGO_YANDEX = (By.XPATH, "//a[@href='//yandex.ru']") #Логотип "Яндекс"

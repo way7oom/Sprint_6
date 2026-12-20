@@ -1,11 +1,9 @@
 from locators.page_locators import PageLocators 
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-import time
+from pages.base_page import BasePage
 
-class RentPage:
-    def __init__(self, driver):
-        self.driver = driver
+class RentPage(BasePage):
 
     def rent_form_page(self):
         #Найти поле "Когда привезти самокат" и ввести дату доставки:
@@ -29,10 +27,9 @@ class RentPage:
 
         #Найти кнопку "Да" и кликнуть по ней в окне подтверждения заказа и ожидаем окно "Заказ оформлен":        
         self.driver.find_element(*PageLocators.YES_BTN).click()       
-        WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(PageLocators.ORDER_COMPLETED))        
-        time.sleep(3)
-        
+        WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(PageLocators.ORDER_COMPLETED))
+                
         #Ждем в окне "Заказ оформлен" появления номера заказа и кликаем на кнопку "Посмотреть статус":
         self.driver.find_element(*PageLocators.STATUS_BTN).click()        
         WebDriverWait(self.driver, 15).until(expected_conditions.visibility_of_element_located(PageLocators.WATCH_STATUS_BTN))     
-        
+        return self.driver.find_element(*PageLocators.WATCH_STATUS_BTN).is_displayed()
