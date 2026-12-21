@@ -1,9 +1,7 @@
 import pytest
 from selenium import webdriver
-from locators.page_locators import PageLocators 
-
-YA_SCOOTER_URL = "https://qa-scooter.praktikum-services.ru/" #Переход на сайт "ЯндексСамокат"
-YA_DZEN = "https://dzen.ru/?yredirect=true" #Переход на сайт "Дзен"
+from locators.main_page_locators import MainPageLocators
+from constants import YA_SCOOTER_URL, YA_DZEN
 
 #Открыть браузер и зайти на сайт:
 @pytest.fixture
@@ -12,7 +10,7 @@ def driver():
     driver.maximize_window()
     driver.get(YA_SCOOTER_URL)
 
-    cookies_btn = driver.find_elements(*PageLocators.COOKIES_BTN)
+    cookies_btn = driver.find_elements(*MainPageLocators.COOKIES_BTN)
     if cookies_btn:
         cookies_btn[0].click()
         
